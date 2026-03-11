@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divide & Conquer Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        /* Custom Student Badge Styling */
+        .student-badge {
+            margin-top: 30px;
+            padding: 15px;
+            background: #ffd500;
+            border: 3px solid #111;
+            box-shadow: 4px 4px 0px #111;
+            font-family: 'Space Grotesk', sans-serif;
+            transform: rotate(-2deg);
+            transition: transform 0.2s;
+        }
+        .student-badge:hover {
+            transform: rotate(0deg);
+        }
+        .student-badge p { margin-bottom: 5px; font-size: 0.95rem; color: #111; font-weight: 600; }
+        .student-badge strong { font-size: 1.1rem; text-transform: uppercase; border-bottom: 2px solid #111; padding-bottom: 2px; display: inline-block; margin-bottom: 8px;}
+    </style>
+</head>
+<body>
+    <div class="floating-decor decor-1">[ 9, 2, 7, 1 ]</div>
+    <div class="floating-decor decor-2">{ D & C }</div>
+    <div class="floating-decor decor-3">O(n log n)</div>
+
+    <div class="hero-banner">
+        <h1>DIVIDE <span>&</span> CONQUER</h1>
+        <p>An Interactive Algorithm Visualizer</p>
+    </div>
+
+    <div class="container">
+        <aside class="sidebar scrapbook-card">
+            <h2>Algorithms</h2>
+            <ul id="algo-list">
+                <li data-algo="mergeSort" class="active">Merge Sort</li>
+                <li data-algo="quickSort">Quick Sort</li>
+                <li data-algo="matrixMult">Matrix Multiplication</li>
+                <li data-algo="strassen">Strassen's Algorithm</li>
+                <li data-algo="minMax">Min & Max Finding</li>
+                <li data-algo="subarray">Largest Subarray Sum</li>
+                <li data-algo="closestPair">Closest Pair of Points</li>
+                <li data-algo="convexHull">Convex Hull</li>
+            </ul>
+
+            <div class="student-badge">
+                <p><strong>Developed By:</strong></p>
+                <p>Sanskruti Yevankar</p>
+                <p>Reg No: RA2411026011026</p>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="scrapbook-card header-card">
+                <h2 id="algo-title">Merge Sort</h2>
+                <div class="controls">
+                    <button id="start-btn" class="brutal-btn start">Start Animation</button>
+                    <button id="reset-btn" class="brutal-btn reset">Reset Array</button>
+                </div>
+            </header>
+
+            <div class="visualization-area scrapbook-card" id="viz-container">
+                </div>
+
+            <div class="info-panel scrapbook-card">
+                <div class="steps">
+                    <h3>How it works:</h3>
+                    <p><span class="highlight">Divide:</span> <span id="desc-divide"></span></p>
+                    <p><span class="highlight">Conquer:</span> <span id="desc-conquer"></span></p>
+                    <p><span class="highlight">Combine:</span> <span id="desc-combine"></span></p>
+                </div>
+                <div class="complexity">
+                    <h3>The Math:</h3>
+                    <div class="math-box">
+                        <p id="desc-recurrence"></p>
+                    </div>
+                    <p id="desc-complexity" class="complexity-text"></p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
